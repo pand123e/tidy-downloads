@@ -8,7 +8,7 @@ from pathlib import Path
 OTHER = "Other"
 
 DEFAULT_RULES: dict[str, list[str]] = {
-    "Images": [".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".svg", ".heic", ".ico", ".tif", ".tiff", ".avif"],
+    "Images": [".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".svg", ".heic", ".ico", ".tif", ".tiff", ".avif", ".jfif"],
     "Documents": [".pdf", ".doc", ".docx", ".odt", ".txt", ".rtf", ".xls", ".xlsx", ".ods", ".csv",
                   ".ppt", ".pptx", ".odp", ".md", ".epub", ".json", ".xml"],
     "Videos": [".mp4", ".mkv", ".avi", ".mov", ".webm", ".wmv", ".m4v", ".flv"],
