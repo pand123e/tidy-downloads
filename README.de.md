@@ -14,8 +14,8 @@
 
 ## Installieren
 
-- **Windows ohne Python:** `tidy-downloads.exe` aus dem [neuesten Release](https://github.com/OWNER/tidy-downloads/releases/latest) herunterladen.
-- **Mit Python 3.11+:** `pip install git+https://github.com/OWNER/tidy-downloads`
+- **Windows ohne Python:** `tidy-downloads.exe` aus dem [neuesten Release](https://github.com/pand123e/tidy-downloads/releases/latest) herunterladen.
+- **Mit Python 3.11+:** `pip install git+https://github.com/pand123e/tidy-downloads`
 
 ## Benutzen
 

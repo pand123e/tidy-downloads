@@ -1,6 +1,6 @@
 # tidy-downloads
 
-[![CI](https://github.com/OWNER/tidy-downloads/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/tidy-downloads/actions/workflows/ci.yml)
+[![CI](https://github.com/pand123e/tidy-downloads/actions/workflows/ci.yml/badge.svg)](https://github.com/pand123e/tidy-downloads/actions/workflows/ci.yml)
 
 🇩🇪 [Deutsche Version](README.de.md)
 
@@ -30,12 +30,12 @@ Downloads/                      Downloads/
 
 ## Install
 
-**Windows, no Python needed:** download `tidy-downloads.exe` from the [latest release](https://github.com/OWNER/tidy-downloads/releases/latest).
+**Windows, no Python needed:** download `tidy-downloads.exe` from the [latest release](https://github.com/pand123e/tidy-downloads/releases/latest).
 
 **With Python 3.11+ (Windows, macOS, Linux):**
 
 ```
-pip install git+https://github.com/OWNER/tidy-downloads
+pip install git+https://github.com/pand123e/tidy-downloads
 ```
 
 ## Usage
@@ -95,7 +95,7 @@ Your extensions win over the built-in ones. Restart tidy-downloads after changin
 ## Development
 
 ```
-git clone https://github.com/OWNER/tidy-downloads
+git clone https://github.com/pand123e/tidy-downloads
 cd tidy-downloads
 pip install -e ".[dev]"
 pytest

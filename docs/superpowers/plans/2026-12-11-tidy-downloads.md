@@ -1,4 +1,4 @@
-# tidy-downloads Implementation Plan
+﻿# tidy-downloads Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -57,7 +57,7 @@ User categories replace defaults with the same name and add new ones; an extensi
 Default extensions (implementer may add common ones):
 Images `.jpg .jpeg .png .gif .webp .bmp .svg .heic .ico`; Documents `.pdf .doc .docx .odt .txt .rtf .xls .xlsx .ods .csv .ppt .pptx .odp .md .epub`; Videos `.mp4 .mkv .avi .mov .webm .wmv`; Audio `.mp3 .wav .flac .ogg .m4a .aac`; Archives `.zip .rar .7z .tar .gz .bz2 .xz`; Programs `.exe .msi .msix .appx .dmg .pkg .deb .rpm .appimage .apk .jar`.
 
-- [ ] **Step 1:** `git init` in `E:\opensource\tidy-downloads`, create `pyproject.toml` (setuptools, src layout, `[project.scripts] tidy-downloads = "tidy_downloads.cli:main"`, optional dep group `dev = ["pytest"]`), `.gitignore` (Python + `dist/ build/ *.spec`), `LICENSE`. Create venv and `pip install -e .[dev]`.
+- [ ] **Step 1:** `git init` in the project folder, create `pyproject.toml` (setuptools, src layout, `[project.scripts] tidy-downloads = "tidy_downloads.cli:main"`, optional dep group `dev = ["pytest"]`), `.gitignore` (Python + `dist/ build/ *.spec`), `LICENSE`. Create venv and `pip install -e .[dev]`.
 - [ ] **Step 2: Write failing tests** in `tests/test_rules.py`:
   - `category_for("Photo.JPG", m) == "Images"`
   - `category_for("setup.exe", m) == "Programs"`
