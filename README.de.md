@@ -29,6 +29,8 @@
 
 **Tipp:** Probier zuerst `--dry-run` aus.
 
+Ein Doppelklick auf die `.exe` öffnet ein kleines Fenster, das sortiert, bis du es schließt. Für einen unsichtbaren Start bei jeder Anmeldung einmal `--install-autostart` ausführen.
+
 ## Eigene Ordner und deutsche Namen
 
 Lege `C:\Users\<du>\.config\tidy-downloads\config.toml` an:

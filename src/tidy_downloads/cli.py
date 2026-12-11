@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+import threading
 from pathlib import Path
 
 from . import __version__
@@ -33,6 +34,13 @@ def _setup_logging() -> None:
     file_handler = logging.FileHandler(config_dir() / "tidy-downloads.log", encoding="utf-8")
     file_handler.setFormatter(fmt)
     log.addHandler(file_handler)
+
+    # Without a console a crash would vanish silently; put it in the log file.
+    def log_uncaught(exc_type, exc, tb):
+        log.critical("unexpected error", exc_info=(exc_type, exc, tb))
+
+    sys.excepthook = log_uncaught
+    threading.excepthook = lambda a: log_uncaught(a.exc_type, a.exc_value, a.exc_traceback)
 
 
 def _error(message: str) -> int:

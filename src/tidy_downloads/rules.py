@@ -56,7 +56,8 @@ def load_rules(config_path: Path | None) -> dict[str, str]:
 def category_for(filename: str, ext_map: dict[str, str]) -> str | None:
     """Return the target folder name, or None if the file must be left alone."""
     lower = filename.lower()
-    if lower in SYSTEM_FILES or lower.startswith("."):
+    # "~$" = Office lock files, e.g. "~$invoice.docx"
+    if lower in SYSTEM_FILES or lower.startswith((".", "~$")):
         return None
     suffix = Path(lower).suffix
     if suffix in PARTIAL_EXTENSIONS:

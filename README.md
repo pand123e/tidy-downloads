@@ -24,7 +24,7 @@ Downloads/                      Downloads/
 - **Never deletes anything.** Files are only moved.
 - **Never overwrites.** If `Documents/invoice.pdf` already exists, the new file becomes `invoice (1).pdf`.
 - **Leaves unfinished downloads alone** (`.crdownload`, `.part`, `.tmp`, `.download`, `.opdownload`) and waits until a file has stopped growing before moving it.
-- **Leaves folders, hidden files and system files** (`desktop.ini`, `Thumbs.db`, `.DS_Store`) alone.
+- **Leaves folders, hidden files and system files** (`desktop.ini`, `Thumbs.db`, `.DS_Store`, Office `~$` lock files) alone.
 - Files that are open in another program are retried later.
 - Every move is written to a log file, so you can always find where a file went.
 
@@ -50,7 +50,8 @@ pip install git+https://github.com/OWNER/tidy-downloads
 | `tidy-downloads --uninstall-autostart` | Remove the autostart entry |
 
 With the `.exe`, run the same commands in a terminal, e.g. `tidy-downloads.exe --install-autostart`.
-Double-clicking the `.exe` starts the watcher in the background. Stop it in Task Manager.
+Double-clicking the `.exe` opens a small window that keeps sorting until you close it.
+To run it invisibly every time you log in, use `--install-autostart` once.
 
 **Tip:** try `--dry-run` first to see what would happen.
 

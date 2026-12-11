@@ -17,7 +17,7 @@ jobs:
           python-version: "3.13"
       - run: pip install -e ".[dev]" pyinstaller
       - run: pytest -v
-      - run: pyinstaller --onefile --noconsole --name tidy-downloads src/tidy_downloads/__main__.py
+      - run: pyinstaller --onefile --name tidy-downloads src/tidy_downloads/__main__.py
       - uses: softprops/action-gh-release@v2
         with:
           files: dist/tidy-downloads.exe

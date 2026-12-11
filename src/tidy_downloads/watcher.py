@@ -88,10 +88,14 @@ def watch(
     observer.start()
     log.info("watching %s", downloads)
     try:
-        sorter.rescan()
         # Periodic rescan retries files that were locked or missed.
-        while not stop_event.wait(RESCAN_SECONDS):
-            sorter.rescan()
+        while True:
+            try:
+                sorter.rescan()
+            except OSError as exc:  # e.g. drive disconnected; try again next round
+                log.warning("could not scan %s: %s", downloads, exc)
+            if stop_event.wait(RESCAN_SECONDS):
+                break
     except KeyboardInterrupt:
         pass
     finally:

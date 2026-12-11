@@ -1,5 +1,3 @@
-import shutil
-
 import pytest
 
 from tidy_downloads import mover
@@ -80,7 +78,7 @@ def test_locked_file_returns_none(tmp_path, m, monkeypatch):
     def locked(*args, **kwargs):
         raise PermissionError("in use")
 
-    monkeypatch.setattr(mover.shutil, "move", locked)
+    monkeypatch.setattr(mover, "_move_exclusive", locked)
     assert move_file(f, tmp_path, m) is None
     assert f.exists()
 
@@ -92,5 +90,5 @@ def test_vanishing_during_move_returns_none(tmp_path, m, monkeypatch):
     def vanished(*args, **kwargs):
         raise FileNotFoundError("gone")
 
-    monkeypatch.setattr(mover.shutil, "move", vanished)
+    monkeypatch.setattr(mover, "_move_exclusive", vanished)
     assert move_file(f, tmp_path, m) is None
