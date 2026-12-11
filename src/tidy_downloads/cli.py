@@ -52,8 +52,26 @@ def _parser() -> argparse.ArgumentParser:
                    help="config file (default: ~/.config/tidy-downloads/config.toml)")
     p.add_argument("--once", action="store_true", help="sort once and exit instead of watching")
     p.add_argument("--dry-run", action="store_true", help="only show what would be moved (implies --once)")
+    p.add_argument("--install-autostart", action="store_true",
+                   help="start tidy-downloads automatically when Windows starts")
+    p.add_argument("--uninstall-autostart", action="store_true", help="remove the Windows autostart entry")
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     return p
+
+
+def _autostart(args: argparse.Namespace) -> int:
+    from . import autostart
+
+    try:
+        if args.uninstall_autostart:
+            removed = autostart.uninstall_autostart()
+            log.info("autostart removed" if removed else "autostart was not installed")
+        else:
+            path = autostart.install_autostart(args.folder)
+            log.info("autostart installed: %s", path)
+    except NotImplementedError as exc:
+        return _error(str(exc))
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -62,6 +80,8 @@ def main(argv: list[str] | None = None) -> int:
     config = args.config or config_dir() / "config.toml"
 
     _setup_logging()
+    if args.install_autostart or args.uninstall_autostart:
+        return _autostart(args)
     try:
         ext_map = load_rules(config)
     except ConfigError as exc:
