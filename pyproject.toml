@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tidy-downloads"
+dynamic = ["version"]
+description = "Keeps your Downloads folder tidy: sorts every finished download into a category folder. Never deletes, never overwrites."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["watchdog>=4"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Topic :: Utilities",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+tidy-downloads = "tidy_downloads.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "tidy_downloads.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
